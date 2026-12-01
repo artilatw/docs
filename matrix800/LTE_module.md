@@ -73,16 +73,6 @@ root@matrix800:~# dmesg | grep 'GSM modem'
 
 ```console
 root@matrix800:~# ip link
-1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
-    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
-2: end1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
-    link/ether 00:13:48:04:fe:13 brd ff:ff:ff:ff:ff:ff
-    altname enx00134804fe13
-3: end0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN mode DEFAULT group default qlen 1000
-    link/ether 00:13:48:04:fe:12 brd ff:ff:ff:ff:ff:ff
-    altname enx00134804fe12
-4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default
-    link/ether 36:48:7e:2d:50:55 brd ff:ff:ff:ff:ff:ff
 7: wwu1i5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
     link/ether 8e:77:7b:0b:2c:e5 brd ff:ff:ff:ff:ff:ff
 ```
