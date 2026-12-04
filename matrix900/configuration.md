@@ -98,6 +98,7 @@
 | 3 | M.2 RESET | |
 | 6 | M.2 DISABLE1 | |
 | 7 | M.2 DISABLE2 | |
+| 9 | Audio Codec Reset | |
 | 16 | M.2 Power | `Turn On` *pinctrl set 16 op dl*<br>`Turn Off` *pinctrl set 16 op dh* |
 | 11 | Mini PCIe Reset | |
 | 12 | Mini PCIe DISABLE | |
