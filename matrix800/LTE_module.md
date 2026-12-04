@@ -46,7 +46,7 @@ root@matrix800:~# apt -y install usbutils udhcpc
 
 **Power on the M.2 module (wait until M.2 module blinks)**
 ```console
-root@matrix800:~# gpioset gpiochip7 0=1
+root@matrix800:~# gpioset -c gpiochip7 -t0 0=1
 ```
 
 **Check module detection**
@@ -69,13 +69,24 @@ root@matrix800:~# dmesg | grep 'GSM modem'
 [ 1254.634489] usb 1-1: GSM modem (1-port) converter now attached to ttyUSB8
 ```
 
+**Find Interface Name**
+
+```console
+root@matrix800:~# ip link
+7: wwu1i5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 8e:77:7b:0b:2c:e5 brd ff:ff:ff:ff:ff:ff
+```
+
+> [!TIP]
+> Find the last index, usually the interface is named `wwu1i5`. If a different name showed up, use that instead for upcoming steps.
+
 
 ### Step 2 — Dial-up
 
 ```
-ifconfig wwan0 up
+ifconfig wwu1i5 up
 echo -e "AT\$QCRMCALL=1,1\r" > /dev/ttyUSB6
-udhcpc -i wwan0
+udhcpc -i wwu1i5
 ```
 
 > [!TIP]
@@ -86,7 +97,7 @@ udhcpc -i wwan0
 
 **Check IP address and status**
 ```
-ip addr show wwan0
+ip addr show wwu1i5
 ```
 
 **Check default route**
@@ -96,10 +107,10 @@ ip route | grep default
 
 **Test basic IP connectivity**
 ```
-ping -I wwan0 8.8.8.8 -c 4
+ping -I wwu1i5 8.8.8.8 -c 4
 ```
 
 **Test DNS resolution**
 ```
-ping -I wwan0 google.com -c 3
+ping -I wwu1i5 google.com -c 4
 ```
